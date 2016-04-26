@@ -4,6 +4,8 @@
 
 ***
 
+
+
 The figure above shows the architecture of our simulation environment. As we can see we have three virtual machines:
 (i) one to simulate the SCADA/HMI server, (ii) one to simulate the PLC running the control
 logic and (iii) one to simulate the attacker machine. Note that the three VMs are on the
@@ -76,16 +78,28 @@ typically zero, the Length, i.e the number of remaining bytes and a Unit Identif
 6 or 16) or reading multiple registers (function code equal to 3). Note that our Matlab block Modbus Write uses function code 16, while the block Modbus Read uses function code 3. 
 
 <a name = "modbus-example-2"> <img src="https://github.com/preemptive-FP7/Modbus-Matlab-Simulator/blob/master/images/modbus_example.png" align="center" hspace="10" vspace="6" width="600"></a>
-In the Section [Attacker Machine](#attacker-machine), we describe how this payload crafting can be achieved by using the attacker machine available in our simulation environment.
+
 
 Figure [Modbus example](#modbus-example-2) shows the detailed structure of a write and a read Modbus/TCP message (the values in the examples are in hexadecimal). The first message represents a request from the SCADA server to write (function code 16, equal to 0x10 in hexadecimal) in two registries of the PLC the value 0xD636 starting from registry 001. On the other hand, the second message represents a request from the SCADA server to read (function code 3) the values of two adjacent registries starting from address 003. The main purpose of this figure is to show the order and the size (in bytes) of the dierent fields of Modbus/TCP messages. This information is necessary to craft a payload injection attack. For example, if an attacker knows that at registry 001 and 002 it is stored the setpoint that determines the water level
 in a tank, to compromise the correct functioning of the tank control system he needs to craft
 a message that changes such value (0xD636) to some dangerous number, e.g. to cause a tank overflow. 
 
-
+In the Section [Attacker Machine](#attacker-machine), we describe how this payload crafting can be achieved by using the attacker machine available in our simulation environment.
 
 <a name="attacker-machine"/>
 ##The Attacker Machine
+
+The Attacker Machine is a virtual machine configured to carry out network packet injection attacks. Packet payload injection is a computer networking term that refers to the process of interfering with an established network connection, by intercepting, modifying or generating packets. These attacks allow a malicious third party to disrupt or intercept packets from the consenting parties involved in a network communication. Injection can be divided in two main types: i) injection of new packets in the network, e.g. to carry out a DDoS attack; and ii) modification on-the-fly of the content of packets payload to e.g. inject executable code into a vulnerable process or to craft the payload in such a way that a configuration parameter, such as a setpoint, is corrupted. Typically, the steps necessary to carry out a
+network injection attack are the following:
+
+1. The attacker manages to take control of a machine in a target network, e.g. by the means of social engineering or SPAM e-mail containing malware.
+
+2. The attacker executes a man-in-the-middle (MITM) attack that allows him to read (and eventually change) every packet in a network connection in a way that is completely transparent to both the client (the SCADA simulator in our case) and the server (the PLC simulator in our case). The attacker can execute a MITM by using a number of strategies. For example, he can use an ARP spoong, a type of attack in which the malicious actor sends falsied ARP (Address Resolution Protocol) messages over a local area network. This results in the linking of an attacker's MAC address with the IP address of a legitimate computer or server on the network. In fact, in order for switches to "know" where to send traffic, they maintain a table that maps IP addresses to MAC addresses. This table says that when trac is intended e.g. for IP address
+192.168.1.101, then the traffic has to be sent to MAC address 11:22:33:44:EE:FF. By using ARP spoofing, the attacker changes the entries in that table in such a way that the traffic of his victim(s) is re-directed to the attacker machine. Once the attacker has successfully executed the MITM attack, he can proceed to sniff the network traffic
+and to intercept every packet directed to the IP addresses of his victims.
+
+3. At this point, the attacker can carry out the actual injection attack by injecting newly crafted packets (e.g. to force the closure of an opened connections or to increase the network traffic to cause unavailability problems) or by modifying the payload of current packets.
+
 
 <a name="water-tank-process"/>
 ##Water Tank Process
