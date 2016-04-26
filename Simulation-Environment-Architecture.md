@@ -25,3 +25,6 @@ Java, Fortran and Python. Simulink, a toolbox that can be included in Matlab, is
 In the SCADA simulator, we used Simulink to create a block diagram that simulates the SCADA server by sending commands to update the value of a certain setpoint and to read status information. The figure above shows the block diagram that represents an example of the SCADA server. As we can see, there are 4 blocks in the diagram:
 
 1. [Real Time Pacer Speedup](http://nl.mathworks.com/matlabcentral/fileexchange/29107-real-time-pacer-for-simulink): a block for forcing a simulation to run in real (wall clock) time. This block slows down ("paces") simulation time so that it synchronizes with real elapsed time. The degree of slowdown is controllable via the speedup parameter that we set in such a way that to every second corresponds a simulation step. Clearly, the speedup can be changed if we want to slow down or to accelerate the simulation.
+
+2. [Uniform Random Number](mathworks.com/help/simulink/slref/randomnumber.html): this block outputs a uniformly distributed random signal. It represent the value/command that will be sent from the SCADA server to the PLC. We choose a random generator for testing purposes, however, during
+simulation other blocks for input signals provided by Simulink can be chosen (e.g. the Constant block to send a specific predefined value).
