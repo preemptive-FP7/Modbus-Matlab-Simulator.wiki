@@ -11,3 +11,11 @@ same network (see their IP addresses), that is because we assumed the attacker m
 to gain access to one of the machine of the internal network of the utility. Following we
 provide the details of each virtual machine, including their conguration, their role and how
 they can be used to simulate realistic processes or to inject attacks.
+
+## SCADA Simulator
+
+A SCADA (Supervisory Control and Data Acquisition) system uses coded signals over a communication network to send control commands (e.g. open or close a valve) to remote devices such as PLCs or RTUs. A SCADA can also operate as a data acquisition system if it uses coded signals to acquire information about the status of the remote device, e.g. the
+status of the valve or the flow rate in a pipe), or for display, e.g. in an Human Machine Interface (HMI) workstations.
+
+Our SCADA simulator machine is able to generate (basic) actions typically carried out by a SCADA server, such as sending commands to change setpoints values or reading registries containing status information. The commands are sent over the network by using Modbus/TCP as communication protocol.
+
