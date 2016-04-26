@@ -100,6 +100,8 @@ and to intercept every packet directed to the IP addresses of his victims.
 
 3. At this point, the attacker can carry out the actual injection attack by injecting newly crafted packets (e.g. to force the closure of an opened connections or to increase the network traffic to cause unavailability problems) or by modifying the payload of current packets.
 
+To enable our virtual machine to support the simulation of injection attacks we use [Ettercap](https://ettercap.github.io/ettercap/), a comprehensive suite for man in the middle attacks. Ettercap offers features like
+sniffing of live connections and on-the-fly packet content manipulation. In the following section we describe in details how we can execute an injection attack by using our simulation environment.
 
 <a name="water-tank-process"/>
 ##Water Tank Process
