@@ -78,9 +78,14 @@ typically zero, the Length, i.e the number of remaining bytes and a Unit Identif
 <a name = "modbus-example-2"> <img src="https://github.com/preemptive-FP7/Modbus-Matlab-Simulator/blob/master/images/modbus_example.png" align="center" hspace="10" vspace="6" width="600"></a>
 
 
-Figure [Modbus example](#modbus-example-2) shows the detailed structure of a write and a read Modbus/TCP message (the values in the examples are in hexadecimal). The first message represents a request from the SCADA server to write (function code 16, equal to 0x10 in hexadecimal) in two registries of the PLC the value 0xD636 starting from registry 001. On the other hand, the second message represents a request from the SCADA server to read (function code 3) the values of two adjacent registries starting from address 003.
+Figure [Modbus example](#modbus-example-2) shows the detailed structure of a write and a read Modbus/TCP message (the values in the examples are in hexadecimal). The first message represents a request from the SCADA server to write (function code 16, equal to 0x10 in hexadecimal) in two registries of the PLC the value 0xD636 starting from registry 001. On the other hand, the second message represents a request from the SCADA server to read (function code 3) the values of two adjacent registries starting from address 003. The main purpose of this figure is to show the order and the size (in bytes) of the dierent fields of Modbus/TCP messages. This information is necessary to craft a payload injection attack. For example, if an attacker knows that at registry 001 and 002 it is stored the setpoint that determines the water level
+in a tank, to compromise the correct functioning of the tank control system he needs to craft
+a message that changes such value (0xD636) to some dangerous number, e.g. to cause a tank overflow. 
 
+In the Section [Attacker Machine](#attacker-machine), we describe how this payload crafting can be achieved by using the attacker machine available in our simulation environment.
 
+<a name="attacker-machine"/>
+##The Attacker Machine
 
 <a name="water-tank-process"/>
 ##Water Tank Process
