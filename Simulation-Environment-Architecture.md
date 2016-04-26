@@ -58,7 +58,20 @@ variable (e.g.  flow rate and valve status) by using our custom Modbus Write blo
 <a name="mudbus-tcp-slave"/>
 ## Modbus/TCP Slave
 
-Unfortunately,  Matlab does not provide any built-in block to simulates a Modbus slave, namely a process able to process and respond to Modbus messages. To overcome this limitation,we use [MOD RSSIM](http://www.plcsimulator.org/), as a Modbus slave.
+Modbus, designed in 1979 by Modicon, is one of the most used protocols in industrial network. Typically, Modbus implementation is done either over a serial line (Modbus serial) or over TCP (Modbus/TCP). Here, we focus on Modbus/TCP only, where a Modbus message is encapsulated into a TCP message for transmission. Modbus/TCP operates at layer 7
+of the ISO/OSI model using messages without authentication and it is normally deployed between SCADA/HMIs and PLC. In Modbus, the device requesting the information is called the Master, while the devices supplying information are called Slaves. Typically, as well as in our simulation environment, the SCADA/HMI is the master while the PLCs are the slaves.
+
+In our environment, we simulate the Modbus slave by using [MOD RSSIM](http://www.plcsimulator.org/),  an utility which can simulate multiple Modbus Slaves with arbitrary register configuration and that can process and respond to Modbus/TCP messages (e.g. those sent by the Modbus Write block). Information is stored in the Slave device as discrete values (coils) or numerical values (registers). Typically registers can be divided into Input Registers, essentially measurements and statuses, and Holding Registers, essentially configuration values. Each coil is 1 bit, while each register is 16 bits (1 word).
+
+Registries could also be combined to form any of the 32-bit data types; for instance a 32-bit single precision IEEE 
+floating point number can be represented by 2 registries. Figure 4.4 shows part of the GUI of MOD RSSIM, especially the one referring to the the content of the holding registers that would be the main focus of our simulation environment since we will write-to/read-from these registers.
+
+Figure 4.5 shows the structure of a application layer Modbus message sent over TCP. As we can see, the message is formed by a header (Modbus Application Protocol Header or MBAP) and some data (Modbus Protocol Data Unit or PDU). The MBAP contains the fields showed in the figure, namely a Transaction Identifier, a Protocol Identifier that it is
+typically zero, the Length, i.e the number of remaining bytes and a Unit Identifier that refers to the specific slave to which the message is addressed (Note that Modbus supports one master and up to 247 slaves, each with a unique Unit Identier code). The PDU, in turn, contains a Function Code and some Data. The function code specifies the operation requested to the Modbus slave, such as writing single/multiple registers (function code respectively equal to
+6 or 16) or reading multiple registers (function code equal to 3). Note that our Matlab block Modbus Write uses function code 16, while the block Modbus Read uses function code 3. Figure 4.6 shows the detailed structure of a write and a read Modbus/TCP message (the values in the examples are in hexadecimal). The first message represents a request from the
+SCADA server to write (function code 16, equal to 0x10 in hexadecimal) in two registries of the PLC the value 0xD636 starting from registry 001. On the other hand, the second message represents a request from the SCADA server to read (function code 3) the values of two adjacent registries starting from address 003.
+
+
 
 <a name="water-tank-process"/>
 ##Water Tank Process
