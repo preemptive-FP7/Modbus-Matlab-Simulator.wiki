@@ -35,6 +35,8 @@ simulation other blocks for input signals provided by Simulink can be chosen (e.
 
 4. [Modbus Read](https://github.com/preemptive-FP7/Modbus-Matlab-Simulator/blob/master/matlab_modbus_library/modbus_read.m): this block has been specifically created for the PREEMPTIVE project and it allows the reading of the value of registries of a Modbus slave by using Modbus/TCP communication protocol. This block can be seen as the dual of Modbus Write: it has the same input parameters, necessary to identify the slave and the registry we want to read from. As in Modbus Write only the address of the first registry has to be provided, but the content of two registries (the one provided and the next one) will be returned as a floating point. This block can be used by the SCADA system to read e.g. the value of the level of the tank after a command to change such level has been sent. The code used to implement this block is available [here](https://github.com/preemptive-FP7/Modbus-Matlab-Simulator/blob/master/matlab_modbus_library/modbus_read.m).
 
+5. [Scope](http://nl.mathworks.com/help/simulink/slref/scope.html): it is a block that collects and plots the values that it receive in input. The block can be used to simulate an HMI by plotting the values we are reading/writing in order to visualize the status of the PLC.
+
 <a name="plc-simulator"/>
 ## PLC Simulator
 
