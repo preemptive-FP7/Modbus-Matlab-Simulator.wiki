@@ -26,5 +26,5 @@ In the SCADA simulator, we used Simulink to create a block diagram that simulate
 
 1. [Real Time Pacer Speedup](http://nl.mathworks.com/matlabcentral/fileexchange/29107-real-time-pacer-for-simulink): a block for forcing a simulation to run in real (wall clock) time. This block slows down ("paces") simulation time so that it synchronizes with real elapsed time. The degree of slowdown is controllable via the speedup parameter that we set in such a way that to every second corresponds a simulation step. Clearly, the speedup can be changed if we want to slow down or to accelerate the simulation.
 
-2. [Uniform Random Number](mathworks.com/help/simulink/slref/randomnumber.html): this block outputs a uniformly distributed random signal. It represent the value/command that will be sent from the SCADA server to the PLC. We choose a random generator for testing purposes, however, during
+2. [Uniform Random Number](http://nl.mathworks.com/help/simulink/slref/randomnumber.html): this block outputs a uniformly distributed random signal. It represent the value/command that will be sent from the SCADA server to the PLC. We choose a random generator for testing purposes, however, during
 simulation other blocks for input signals provided by Simulink can be chosen (e.g. the Constant block to send a specific predefined value).
