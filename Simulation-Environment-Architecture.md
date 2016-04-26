@@ -8,10 +8,18 @@ The figure above shows the architecture of our simulation environment. As we can
 (i) one to simulate the SCADA/HMI server, (ii) one to simulate the PLC running the control
 logic and (iii) one to simulate the attacker machine. Note that the three VMs are on the
 same network (see their IP addresses), that is because we assumed the attacker managed
-to gain access to one of the machine of the internal network of the utility. Following we
-provide the details of each virtual machine, including their conguration, their role and how
+to gain access to one of the machine of the internal network of the utility. 
+
+Following we provide the details of each virtual machine, including their configuration, their role and how
 they can be used to simulate realistic processes or to inject attacks.
 
+1. [SCADA Simulator](#scada-simulator)
+ 
+2. [PLC Simulator](#plc-simulator) 
+
+3. [Modbus/TCP Slave](#mudbus-tcp-slave) 
+
+<a name="scada-simulator"/>
 ## SCADA Simulator
 
 A SCADA (Supervisory Control and Data Acquisition) system uses coded signals over a communication network to send control commands (e.g. open or close a valve) to remote devices such as PLCs or RTUs. A SCADA can also operate as a data acquisition system if it uses coded signals to acquire information about the status of the remote device, e.g. the
