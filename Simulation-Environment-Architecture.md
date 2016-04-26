@@ -19,3 +19,11 @@ status of the valve or the flow rate in a pipe), or for display, e.g. in an Huma
 
 Our SCADA simulator machine is able to generate (basic) actions typically carried out by a SCADA server, such as sending commands to change setpoints values or reading registries containing status information. The commands are sent over the network by using Modbus/TCP as communication protocol.
 
+To simulate the SCADA system we used [Matlab](www.mathworks.com) and [Simulink](mathworks.com/products/simulink/). Matlab is a numerical computing environment that allows matrix
+manipulations, plotting of functions and data, implementation of algorithms, creation of
+user interfaces, and interfacing with programs written in other languages, including C, C++,
+Java, Fortran and Python. Simulink, a toolbox that can be included in Matlab, is a block
+diagram environment that supports modeling and simulating of dynamic systems. Simulink
+can be used to simulate control systems for e.g. a water tank or a gas pipeline .
+
+
