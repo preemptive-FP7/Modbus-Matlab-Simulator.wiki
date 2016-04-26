@@ -31,7 +31,8 @@ simulation other blocks for input signals provided by Simulink can be chosen (e.
 
 3. [Modbus Write](https://github.com/preemptive-FP7/Modbus-Matlab-Simulator/blob/master/matlab_modbus_library/modbus_write.m): this block has been specifically created for the PREEMPTIVE project and it allows the writing of a command/value in a registry of a PLC by using Modbus/TCP communication protocol. The usage of this block requires the setting of certain parameters, especially the address of the (starting) registry we want to write, together with the IP address of the Modbus slave and the port number (typically 502).Notice that this block writes floating point values. Since Modbus only has 16-bits registry, the operator only has to provide the first registry as input to the block but 2 adjacent registries will be actually used to write the floating point value. More details about Modbus/TCP and how it works are provided [here](#mudbus-tcp-slave) while the Matlab code used to implement this block is available [here](https://github.com/preemptive-FP7/Modbus-Matlab-Simulator/blob/master/matlab_modbus_library/modbus_write.m).
 
+<a name="plc-simulator"/>
 ## PLC Simulator
 
+<a name="mudbus-tcp-slave"/>
 ## Modbus/TCP Slave
-[create an anchor](#mudbus-tcp-slave)
