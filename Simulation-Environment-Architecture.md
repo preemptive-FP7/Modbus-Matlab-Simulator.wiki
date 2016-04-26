@@ -40,5 +40,8 @@ simulation other blocks for input signals provided by Simulink can be chosen (e.
 <a name="plc-simulator"/>
 ## PLC Simulator
 
+<a> <img src="https://github.com/preemptive-FP7/Modbus-Matlab-Simulator/blob/master/images/plc_simulator.png" align="center" hspace="10" vspace="6" width="600"></a>
+
+
 <a name="mudbus-tcp-slave"/>
 ## Modbus/TCP Slave
