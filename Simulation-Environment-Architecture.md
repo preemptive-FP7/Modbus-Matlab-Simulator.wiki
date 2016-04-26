@@ -43,21 +43,14 @@ simulation other blocks for input signals provided by Simulink can be chosen (e.
 <a> <img src="https://github.com/preemptive-FP7/Modbus-Matlab-Simulator/blob/master/images/plc_simulator.png" align="center" hspace="10" vspace="6" width="600"></a>
 
 The PLC simulator is the machine in charge of simulating the control logic used to manage a certain process. To simulate a PLC we also use Matlab and Simulink that enable the creation of logic control processes. One of the great advantages of Simulink is that it offers toolbox with the ability to create and test control systems in a simulation environment by creating a block diagram as the one shown in the figure above that depicts a control process for a water tank
-available on [MathWorks](http://nl.mathworks.com/help/fuzzy/examples/water-level-control-in-a-tank.html), the portal for Matlab users. The water tank control process, that will be discussed in more details [here](#water-tank-process), shows how a Fuzzy Controller can be used to control the level
-of water in a tank. Simulink also provides pre-dened blocks to simulate the behavior of
-standard components such as valves, compressors, tanks or pipelines. The combo Matlab and
-Simulink is widely used by engineers during the design of automated control process, hence it
-is an instrument well known in the eld. In addition, a Matlab-based simulation environment
-allows great 
-exibility since it is able to simulate dierent scenarios from dierent utilities and
-to analyze the eects that cyber-attacks can have on such processes. In addition, thanks to
-the our blocks Modbus Read and Modbus Write, we can customize the original process
-in such a way that variables can be read and written by using Modbus/TCP communication
-protocol. For instance, we can adapt the block diagram in such a way that it reads the
-
+available on [MathWorks](http://nl.mathworks.com/help/fuzzy/examples/water-level-control-in-a-tank.html), the portal for Matlab users. The water tank control process, that will be discussed in more details [here](#water-tank-process), shows how a Fuzzy Controller can be used to control the level of water in a tank. Simulink also provides predefined blocks to simulate the behavior of standard components such as valves, compressors, tanks or pipelines. The combo Matlab and
+Simulink is widely used by engineers during the design of automated control process, hence it is an instrument well known in the field. In addition, a Matlab-based simulation environment allows great eflxibility since it is able to simulate different scenarios from different utilities and to analyze the effects that cyber-attacks can have on such processes. In addition, thanks to the our blocks Modbus Read and Modbus Write, we can customize the original process in such a way that variables can be read and written by using Modbus/TCP communication protocol. For instance, we can adapt the block diagram in such a way that it reads the setpoint for the tank level by using our custom Modbus Read block and writes the status
+variable (e.g.  flow rate and valve status) by using our custom Modbus Write block . These blocks, in turn generate real Modbus/TCP trac on the network between the SCADA and the PLC simulator. Such traffic can be used to test and validate  prevention/detection tools, e.g. to verify whether they detected simulated attacks.
 
 <a name="mudbus-tcp-slave"/>
 ## Modbus/TCP Slave
 
+Unfortunately,  Matlab does not provide any built-in block to simulates a Modbus slave, namely a process able to process and respond to Modbus messages. To overcome this limitation,we use [MOD RSSIM](http://www.plcsimulator.org/), as a Modbus slave.
+
 <a name="water-tank-process"/>
-#Water Tank Process
+##Water Tank Process
