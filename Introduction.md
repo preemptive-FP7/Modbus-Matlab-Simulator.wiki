@@ -16,5 +16,5 @@ The Matlab-based simulation environment can be used to achieve two main goals:
 
 ***
 
-[**Back**](https://github.com/preemptive-FP7/Modbus-Matlab-Simulator/wiki)         [**Next**](https://github.com/preemptive-FP7/Modbus-Matlab-Simulator/wiki/Simulation-Environment-Architecture)
+[**Back**](https://github.com/preemptive-FP7/Modbus-Matlab-Simulator/wiki)    [**Next**](https://github.com/preemptive-FP7/Modbus-Matlab-Simulator/wiki/Simulation-Environment-Architecture)
 
